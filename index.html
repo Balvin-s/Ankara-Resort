@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshBite | Order Food Online</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#FFF8F0;
+    --ink:#2B2320;
+    --ink-soft:#6B5D52;
+    --green:#3A7D44;
+    --green-dark:#2A5C33;
+    --tomato:#E8622C;
+    --tomato-dark:#C94E1E;
+    --card:#FFFFFF;
+    --line:#EDE3D6;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(43,35,32,.08);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;margin:0;}
+  p{margin:0;color:var(--ink-soft);line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  img{display:block;max-width:100%;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6%;
+    background:rgba(255,248,240,.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.6rem;letter-spacing:-.02em;}
+  .logo span{color:var(--tomato);}
+  nav{display:flex;align-items:center;gap:34px;}
+  nav a{font-weight:500;font-size:.95rem;color:var(--ink);position:relative;}
+  nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--tomato);transition:width .25s ease;}
+  nav a:hover::after{width:100%;}
+
+  .cart-btn{
+    position:relative;
+    display:flex;align-items:center;gap:8px;
+    background:var(--ink);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:100px;
+    font-weight:500;font-size:.9rem;
+  }
+  .cart-btn:hover{background:var(--green-dark);}
+  .cart-count{
+    position:absolute;top:-8px;right:-8px;
+    background:var(--tomato);color:#fff;
+    font-size:.7rem;font-weight:600;
+    width:20px;height:20px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* HERO */
+  .hero{
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    padding:120px 6% 100px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(58,125,68,.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(232,98,44,.10), transparent 45%);
+  }
+  .hero-text{max-width:680px;}
+  .hero-text .eyebrow{
+    display:inline-block;margin-bottom:18px;
+    padding:6px 14px;border-radius:100px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--green-dark);font-size:.78rem;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+  }
+  .hero-text h1{font-size:3.2rem;line-height:1.08;letter-spacing:-.02em;}
+  .hero-text p{margin:22px auto 34px;font-size:1.08rem;max-width:520px;}
+  .btn-primary{
+    background:var(--tomato);color:#fff;
+    padding:15px 34px;border-radius:100px;
+    font-weight:600;font-size:1rem;
+    box-shadow:var(--shadow);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary:hover{background:var(--tomato-dark);transform:translateY(-2px);}
+
+  /* MENU */
+  section{padding:90px 6%;}
+  #menu{background:var(--card);}
+  h2{font-size:2.2rem;text-align:center;letter-spacing:-.01em;margin-bottom:8px;}
+  .section-sub{text-align:center;max-width:480px;margin:0 auto 50px;}
+
+  .food-container{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;max-width:1100px;margin:0 auto;
+  }
+  .card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .card img{width:100%;height:200px;object-fit:cover;}
+  .card-body{padding:20px 22px 24px;}
+  .card h3{font-size:1.2rem;margin-bottom:6px;}
+  .card p{font-size:.9rem;margin-bottom:14px;min-height:40px;}
+  .card-footer{display:flex;align-items:center;justify-content:space-between;}
+  .card h4{color:var(--green-dark);font-size:1.15rem;}
+  .add-btn{
+    background:var(--ink);color:#fff;
+    padding:9px 16px;border-radius:100px;
+    font-size:.85rem;font-weight:500;
+    transition:background .2s ease;
+  }
+  .add-btn:hover{background:var(--green);}
+  .add-btn.added{background:var(--green-dark);}
+
+  /* ABOUT / CONTACT */
+  #about, #contact{max-width:720px;margin:0 auto;text-align:center;}
+  #about p, #contact p{font-size:1.02rem;}
+  #contact p{margin-bottom:6px;}
+
+  footer{
+    text-align:center;padding:30px 6%;
+    border-top:1px solid var(--line);
+    color:var(--ink-soft);font-size:.85rem;
+  }
+
+  /* CART DRAWER */
+  .overlay{
+    position:fixed;inset:0;background:rgba(43,35,32,.45);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+    z-index:90;
+  }
+  .overlay.show{opacity:1;pointer-events:auto;}
+
+  .drawer{
+    position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;
+    background:var(--card);z-index:100;
+    box-shadow:-10px 0 40px rgba(43,35,32,.15);
+    display:flex;flex-direction:column;
+    transition:right .35s cubic-bezier(.4,0,.2,1);
+  }
+  .drawer.show{right:0;}
+  .drawer-head{
+    padding:22px 24px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .drawer-head h3{font-size:1.3rem;}
+  .close-x{background:none;font-size:1.4rem;color:var(--ink-soft);line-height:1;}
+  .drawer-items{flex:1;overflow-y:auto;padding:18px 24px;}
+  .empty-cart{text-align:center;color:var(--ink-soft);margin-top:60px;font-size:.95rem;}
+
+  .cart-item{
+    display:flex;gap:14px;padding:14px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .cart-item img{width:64px;height:64px;border-radius:10px;object-fit:cover;}
+  .ci-info{flex:1;}
+  .ci-info h4{font-size:.95rem;font-family:'Poppins',sans-serif;font-weight:600;}
+  .ci-price{color:var(--green-dark);font-size:.85rem;font-weight:600;margin-top:2px;}
+  .qty-row{display:flex;align-items:center;gap:10px;margin-top:8px;}
+  .qty-btn{
+    width:24px;height:24px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:.9rem;
+  }
+  .qty-btn:hover{background:var(--cream);}
+  .remove-link{font-size:.78rem;color:var(--tomato);margin-left:auto;font-weight:500;}
+
+  .drawer-foot{
+    padding:20px 24px 26px;border-top:1px solid var(--line);
+  }
+  .sum-row{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:8px;color:var(--ink-soft);}
+  .sum-row.total{color:var(--ink);font-weight:600;font-size:1.05rem;margin-top:10px;}
+  .checkout-btn{
+    width:100%;margin-top:14px;background:var(--tomato);color:#fff;
+    padding:15px;border-radius:100px;font-weight:600;font-size:1rem;
+  }
+  .checkout-btn:hover{background:var(--tomato-dark);}
+  .checkout-btn:disabled{background:#D8CFC4;cursor:not-allowed;}
+
+  /* MODAL - BILLING/CHECKOUT */
+  .modal{
+    position:fixed;inset:0;z-index:110;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .modal.show{opacity:1;pointer-events:auto;}
+  .modal-box{
+    background:var(--card);border-radius:18px;
+    width:100%;max-width:460px;max-height:90vh;overflow-y:auto;
+    box-shadow:0 30px 60px rgba(43,35,32,.25);
+    padding:32px 30px 30px;
+    transform:translateY(16px);transition:transform .3s ease;
+  }
+  .modal.show .modal-box{transform:translateY(0);}
+  .modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+  .modal-top h3{font-size:1.35rem;}
+
+  .field-label{font-size:.82rem;font-weight:600;color:var(--ink);display:block;margin:14px 0 6px;}
+  .field-input{
+    width:100%;padding:12px 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--cream);
+    font-family:'Poppins',sans-serif;font-size:.92rem;color:var(--ink);
+  }
+  .field-input:focus{outline:2px solid var(--green);outline-offset:1px;background:#fff;}
+  .field-row{display:flex;gap:12px;}
+  .field-row > div{flex:1;}
+
+  .pay-toggle{display:flex;gap:10px;margin:18px 0 6px;}
+  .pay-option{
+    flex:1;border:1.5px solid var(--line);border-radius:12px;
+    padding:14px 10px;text-align:center;font-size:.85rem;font-weight:600;
+    color:var(--ink-soft);transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .pay-option .pay-icon{display:block;font-size:1.4rem;margin-bottom:6px;}
+  .pay-option.active{border-color:var(--green);color:var(--green-dark);background:#F1F7F1;}
+
+  .pay-panel{display:none;margin-top:16px;}
+  .pay-panel.active{display:block;}
+
+  .stripe-badge{
+    display:flex;align-items:center;gap:6px;
+    font-size:.72rem;color:var(--ink-soft);margin-top:16px;
+  }
+  .stripe-badge b{color:var(--ink);}
+
+  .mpesa-note{
+    background:#F1F7F1;border:1px solid #d7e8d9;border-radius:10px;
+    padding:14px;font-size:.82rem;color:var(--green-dark);margin-top:14px;
+    line-height:1.5;
+  }
+
+  .pay-submit{
+    width:100%;margin-top:22px;background:var(--ink);color:#fff;
+    padding:15px;border-radius:100px;font-weight:600;font-size:1rem;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .pay-submit:hover{background:var(--green-dark);}
+  .pay-submit:disabled{background:#D8CFC4;cursor:not-allowed;}
+
+  .spinner{
+    width:16px;height:16px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.4);border-top-color:#fff;
+    animation:spin .7s linear infinite;display:none;
+  }
+  .spinner.show{display:inline-block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* SUCCESS STATE */
+  .success-box{text-align:center;padding:10px 0 4px;}
+  .success-icon{
+    width:64px;height:64px;border-radius:50%;
+    background:#EAF5EB;color:var(--green-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.8rem;margin:0 auto 18px;
+  }
+  .receipt{
+    border:1px dashed var(--line);border-radius:12px;
+    padding:16px 18px;margin-top:18px;text-align:left;font-size:.85rem;
+  }
+  .receipt .r-row{display:flex;justify-content:space-between;padding:4px 0;color:var(--ink-soft);}
+  .receipt .r-row.total{color:var(--ink);font-weight:600;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+
+  @media(max-width:640px){
+    .hero-text h1{font-size:2.2rem;}
+    nav{gap:16px;}
+    nav a:not(.cart-btn){display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Fresh<span>Bite</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="cart-btn" id="openCartBtn" aria-label="Open cart">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Fresh · Fast · Local</span>
+    <h1>Delicious Food Delivered To Your Door</h1>
+    <p>Fresh meals prepared daily with the finest ingredients. Order online and enjoy fast delivery.</p>
+    <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now</button>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>Popular Dishes</h2>
+  <p class="section-sub">Hand-picked favourites, made fresh and ready in minutes.</p>
+
+  <div class="food-container">
+
+    <div class="card" data-id="pizza" data-name="Cheese Pizza" data-price="12.99" data-img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Pizza">
+      <div class="card-body">
+        <h3>Cheese Pizza</h3>
+        <p>Fresh mozzarella with tomato sauce.</p>
+        <div class="card-footer">
+          <h4>$12.99</h4>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-id="burger" data-name="Classic Burger" data-price="9.99" data-img="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600" alt="Burger">
+      <div class="card-body">
+        <h3>Classic Burger</h3>
+        <p>Juicy grilled beef with fries.</p>
+        <div class="card-footer">
+          <h4>$9.99</h4>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-id="salad" data-name="Healthy Salad" data-price="8.50" data-img="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="Salad">
+      <div class="card-body">
+        <h3>Healthy Salad</h3>
+        <p>Fresh vegetables with dressing.</p>
+        <div class="card-footer">
+          <h4>$8.50</h4>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>FreshBite delivers tasty and healthy meals to your home. Our chefs prepare every order fresh using quality ingredients.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: info@freshbite.com</p>
+  <p>Phone: +254 700 123456</p>
+  <p>Location: Nairobi, Kenya</p>
+</section>
+
+<footer>
+  <p>© 2026 FreshBite. All Rights Reserved.</p>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="close-x" id="closeCartBtn" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="drawer-items" id="cartItems">
+    <p class="empty-cart">Your cart is empty. Add a dish to get started.</p>
+  </div>
+  <div class="drawer-foot">
+    <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
+    <div class="sum-row"><span>Delivery</span><span id="sumDelivery">$0.00</span></div>
+    <div class="sum-row total"><span>Total</span><span id="sumTotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- BILLING / PAYMENT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box" id="modalBox">
+    <!-- content injected by JS: billing form -> payment -> success -->
+  </div>
+</div>
+
+<script>
+(function(){
+
+  const MENU = {
+    pizza:  {name:"Cheese Pizza",  price:12.99, img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"},
+    burger: {name:"Classic Burger",price:9.99,  img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=600"},
+    salad:  {name:"Healthy Salad", price:8.50,  img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"}
+  };
+
+  let cart = {}; // { id: qty }
+  const DELIVERY_FEE = 2.50;
+
+  const cartCountEl   = document.getElementById('cartCount');
+  const cartItemsEl   = document.getElementById('cartItems');
+  const sumSubtotalEl = document.getElementById('sumSubtotal');
+  const sumDeliveryEl = document.getElementById('sumDelivery');
+  const sumTotalEl    = document.getElementById('sumTotal');
+  const checkoutBtn   = document.getElementById('checkoutBtn');
+  const overlay       = document.getElementById('overlay');
+  const drawer        = document.getElementById('cartDrawer');
+  const modal         = document.getElementById('checkoutModal');
+  const modalBox      = document.getElementById('modalBox');
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+
+  function cartTotals(){
+    let subtotal = 0, count = 0;
+    Object.keys(cart).forEach(id=>{
+      subtotal += MENU[id].price * cart[id];
+      count += cart[id];
+    });
+    const delivery = count > 0 ? DELIVERY_FEE : 0;
+    return { subtotal, delivery, total: subtotal + delivery, count };
+  }
+
+  function renderCart(){
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    cartCountEl.textContent = ids.reduce((s,id)=>s+cart[id],0);
+
+    if(ids.length === 0){
+      cartItemsEl.innerHTML = '<p class="empty-cart">Your cart is empty. Add a dish to get started.</p>';
+      checkoutBtn.disabled = true;
+    } else {
+      cartItemsEl.innerHTML = ids.map(id=>{
+        const item = MENU[id];
+        const qty = cart[id];
+        return `
+          <div class="cart-item" data-id="${id}">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="ci-info">
+              <h4>${item.name}</h4>
+              <div class="ci-price">${fmt(item.price)}</div>
+              <div class="qty-row">
+                <button class="qty-btn" data-action="dec" data-id="${id}">−</button>
+                <span>${qty}</span>
+                <button class="qty-btn" data-action="inc" data-id="${id}">+</button>
+                <a class="remove-link" data-action="remove" data-id="${id}">Remove</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      checkoutBtn.disabled = false;
+    }
+
+    const { subtotal, delivery, total } = cartTotals();
+    sumSubtotalEl.textContent = fmt(subtotal);
+    sumDeliveryEl.textContent = fmt(delivery);
+    sumTotalEl.textContent = fmt(total);
+  }
+
+  // Add to cart
+  document.querySelectorAll('.card').forEach(card=>{
+    const btn = card.querySelector('.add-btn');
+    const id = card.dataset.id;
+    btn.addEventListener('click', ()=>{
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      btn.textContent = 'Added ✓';
+      btn.classList.add('added');
+      setTimeout(()=>{ btn.textContent='Add to Cart'; btn.classList.remove('added'); }, 900);
+      openDrawer();
+    });
+  });
+
+  // Qty +/- and remove inside drawer
+  cartItemsEl.addEventListener('click', (e)=>{
+    const t = e.target;
+    const action = t.dataset.action;
+    const id = t.dataset.id;
+    if(!action) return;
+    if(action === 'inc') cart[id]++;
+    if(action === 'dec') { cart[id]--; if(cart[id] <= 0) delete cart[id]; }
+    if(action === 'remove') delete cart[id];
+    renderCart();
+  });
+
+  function openDrawer(){ overlay.classList.add('show'); drawer.classList.add('show'); }
+  function closeDrawer(){ overlay.classList.remove('show'); drawer.classList.remove('show'); }
+
+  document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+  document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', ()=>{ closeDrawer(); closeModal(); });
+
+  /* ---------------- CHECKOUT MODAL ---------------- */
+
+  function openModal(){ modal.classList.add('show'); overlay.classList.add('show'); }
+  function closeModal(){ modal.classList.remove('show'); }
+
+  function billingStepHTML(){
+    return `
+      <div class="modal-top">
+        <h3>Billing Details</h3>
+        <button class="close-x" onclick="window.__closeCheckout()">&times;</button>
+      </div>
+      <form id="billingForm">
+        <label class="field-label" for="fullName">Full name</label>
+        <input class="field-input" id="fullName" required placeholder="Jane Wanjiru">
+
+        <label class="field-label" for="email">Email</label>
+        <input class="field-input" id="email" type="email" required placeholder="jane@example.com">
+
+        <label class="field-label" for="phone">Phone number</label>
+        <input class="field-input" id="phone" required placeholder="+254 7XX XXX XXX">
+
+        <label class="field-label" for="address">Delivery address</label>
+        <input class="field-input" id="address" required placeholder="Street, Estate, City">
+
+        <button type="submit" class="pay-submit">Continue to Payment</button>
+      </form>
+    `;
+  }
+
+  function paymentStepHTML(billing){
+    const { total } = cartTotals();
+    return `
+      <div class="modal-top">
+        <h3>Payment · ${fmt(total)}</h3>
+        <button class="close-x" onclick="window.__closeCheckout()">&times;</button>
+      </div>
+
+      <div class="pay-toggle">
+        <div class="pay-option active" data-method="card">
+          <span class="pay-icon">💳</span>Card
+        </div>
+        <div class="pay-option" data-method="mpesa">
+          <span class="pay-icon">📱</span>M-Pesa
+        </div>
+      </div>
+
+      <div class="pay-panel active" data-panel="card">
+        <label class="field-label" for="cardName">Name on card</label>
+        <input class="field-input" id="cardName" placeholder="Jane Wanjiru" value="${billing.fullName}">
+
+        <label class="field-label" for="cardNumber">Card number</label>
+        <input class="field-input" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242">
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="cardExp">Expiry</label>
+            <input class="field-input" id="cardExp" maxlength="5" placeholder="MM / YY">
+          </div>
+          <div>
+            <label class="field-label" for="cardCvc">CVC</label>
+            <input class="field-input" id="cardCvc" maxlength="4" placeholder="123">
+          </div>
+        </div>
+
+        <div class="stripe-badge">Secured by <b>Stripe</b> · card details never touch our servers</div>
+      </div>
+
+      <div class="pay-panel" data-panel="mpesa">
+        <label class="field-label" for="mpesaPhone">M-Pesa phone number</label>
+        <input class="field-input" id="mpesaPhone" placeholder="07XX XXX XXX" value="${billing.phone}">
+        <div class="mpesa-note">
+          You'll get an STK push prompt on this number. Enter your M-Pesa PIN on your phone to confirm the payment of ${fmt(total)}.
+        </div>
+        <div class="stripe-badge">Processed via <b>Stripe</b> M-Pesa payments</div>
+      </div>
+
+      <button class="pay-submit" id="payNowBtn">
+        <span id="payNowLabel">Pay ${fmt(total)}</span>
+        <span class="spinner" id="paySpinner"></span>
+      </button>
+    `;
+  }
+
+  function successStepHTML(billing, method){
+    const { subtotal, delivery, total } = cartTotals();
+    const orderId = 'FB' + Math.floor(100000 + Math.random()*900000);
+    return `
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h3>Order Confirmed</h3>
+        <p style="margin-top:8px;">Thanks ${billing.fullName.split(' ')[0] || ''}, your order is being prepared.</p>
+        <div class="receipt">
+          <div class="r-row"><span>Order ID</span><span>${orderId}</span></div>
+          <div class="r-row"><span>Payment method</span><span>${method === 'card' ? 'Card' : 'M-Pesa'}</span></div>
+          <div class="r-row"><span>Delivering to</span><span>${billing.address}</span></div>
+          <div class="r-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+          <div class="r-row"><span>Delivery</span><span>${fmt(delivery)}</span></div>
+          <div class="r-row total"><span>Total paid</span><span>${fmt(total)}</span></div>
+        </div>
+        <button class="pay-submit" style="margin-top:20px;" onclick="window.__finishCheckout()">Done</button>
+      </div>
+    `;
+  }
+
+  let billingData = {};
+
+  function renderBillingStep(){
+    modalBox.innerHTML = billingStepHTML();
+    document.getElementById('billingForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      billingData = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        address: document.getElementById('address').value.trim()
+      };
+      renderPaymentStep();
+    });
+  }
+
+  function renderPaymentStep(){
+    modalBox.innerHTML = paymentStepHTML(billingData);
+
+    const options = modalBox.querySelectorAll('.pay-option');
+    const panels = modalBox.querySelectorAll('.pay-panel');
+    let currentMethod = 'card';
+
+    options.forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        options.forEach(o=>o.classList.remove('active'));
+        panels.forEach(p=>p.classList.remove('active'));
+        opt.classList.add('active');
+        currentMethod = opt.dataset.method;
+        modalBox.querySelector(`.pay-panel[data-panel="${currentMethod}"]`).classList.add('active');
+      });
+    });
+
+    // Auto-format card number spacing
+    const cardNumberInput = modalBox.querySelector('#cardNumber');
+    if(cardNumberInput){
+      cardNumberInput.addEventListener('input', (e)=>{
+        let v = e.target.value.replace(/\D/g,'').slice(0,16);
+        e.target.value = v.replace(/(.{4})/g,'$1 ').trim();
+      });
+    }
+    const cardExpInput = modalBox.querySelector('#cardExp');
+    if(cardExpInput){
+      cardExpInput.addEventListener('input', (e)=>{
+        let v = e.target.value.replace(/\D/g,'').slice(0,4);
+        if(v.length > 2) v = v.slice(0,2) + ' / ' + v.slice(2);
+        e.target.value = v;
+      });
+    }
+
+    document.getElementById('payNowBtn').addEventListener('click', ()=>{
+      const btn = document.getElementById('payNowBtn');
+      const label = document.getElementById('payNowLabel');
+      const spinner = document.getElementById('paySpinner');
+
+      btn.disabled = true;
+      spinner.classList.add('show');
+      label.textContent = currentMethod === 'mpesa' ? 'Waiting for M-Pesa PIN…' : 'Processing payment…';
+
+      // NOTE: This is a front-end simulation only.
+      // A real integration calls your backend to create a Stripe PaymentIntent
+      // (card) or a Stripe-supported M-Pesa charge, then confirms it with
+      // Stripe.js / Stripe Elements using your publishable key — never a
+      // secret key — in the browser.
+      setTimeout(()=>{
+        modalBox.innerHTML = successStepHTML(billingData, currentMethod);
+      }, currentMethod === 'mpesa' ? 2200 : 1600);
+    });
+  }
+
+  window.__closeCheckout = function(){ closeModal(); };
+  window.__finishCheckout = function(){
+    cart = {};
+    renderCart();
+    closeModal();
+    closeDrawer();
+  };
+
+  checkoutBtn.addEventListener('click', ()=>{
+    if(checkoutBtn.disabled) return;
+    renderBillingStep();
+    openModal();
+  });
+
+  renderCart();
+})();
+</script>
+
+</body>
+</html>
